@@ -20,9 +20,8 @@ To control an electrical device remotely through a cloud platform using MQTT com
 
 # Circuit Diagram
 
----
-To upload
----
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/54faed18-c90d-46c4-885c-aafcb21dfa61" />
+
 
 # Procedure
 
@@ -91,12 +90,45 @@ To upload
 7. Record the commands and corresponding device states.
 
 # Program
+```
+#define BLYNK_TEMPLATE_ID "TMPL3Xu5sOIrw"
+#define BLYNK_TEMPLATE_NAME "Blinking of led"
+#define BLYNK_AUTH_TOKEN "kNiR4hreCgrJMMJgRgjAWGyEbNfo2AhR"
+
+#include <WiFiS3.h>
+#include <BlynkSimpleWifi.h>
 
 
+char ssid[] = "OnePlus Nord CE 3 5G";
+char pass[] = "Oneplus@nordce3";
 
-> **Note:** The above program is written for an **ESP32** using the `WiFi.h` library. Replace the Wi-Fi credentials, MQTT broker address, and MQTT topic with the values used in the laboratory setup.
+const int ledPin = 13;
+
+BLYNK_WRITE(V0) {
+  int state = param.asInt();
+  digitalWrite(ledPin, state ? HIGH : LOW);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(ledPin, OUTPUT);
+  digitalWrite(ledPin, LOW);
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+}
+
+void loop() {
+  Blynk.run();
+}
+```
+
 
 # Observation
+
+
+
+https://github.com/user-attachments/assets/15eb2ef9-0bae-427d-905d-aa25144f05d0
+
+
 
 
 # Result
